@@ -1,0 +1,6 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "Makerspace-Amiens")(type "KiCad")(uri "${KIPRJMOD}/kicad-library/symbol/makerspace-unilasalle.kicad_sym")(options "")(descr "Bibliothèque Makerspace Amiens"))
+  (lib (name "Makerspace-XIAO")(type "KiCad")(uri "${KIPRJMOD}/kicad-library/symbol/XIAO-ESP32-S3-SMD.kicad_sym")(options "")(descr "Seeed XIAO ESP32-S3 (Makerspace Amiens)"))
+  (lib (name "Makerspace-Joystick")(type "KiCad")(uri "${KIPRJMOD}/kicad-library/symbol/Joystick.kicad_sym")(options "")(descr "Joystick (Makerspace Amiens)"))
+)
