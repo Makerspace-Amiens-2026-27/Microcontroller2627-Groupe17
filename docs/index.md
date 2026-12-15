@@ -41,7 +41,8 @@ Avant de fabriquer la carte, la console a été montée sur plaque d'essai pour 
 | Prototype sur plaque d'essai | Fait |
 | Schéma électronique (KiCad) | Validé |
 | Circuit imprimé (PCB) | Validé le 15/12/2026 |
-| Soudure de la carte | En cours |
+| Soudure de la carte | Fait (15/12/2026) |
+| Test de la carte soudée | Prochaine séance |
 | Programme du jeu sur la carte | À faire |
 | Boîtier | À faire |
 
