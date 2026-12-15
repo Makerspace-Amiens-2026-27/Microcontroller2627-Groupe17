@@ -6,69 +6,55 @@ title: Tests et résultats
 
 # Tests et résultats
 
-{: .a_supprimer }
-> Cette page apporte la **preuve** que votre projet répond au cahier des charges.
-> Reprenez les critères de la page **Objectifs du projet** et écrivez un protocole
-> de test pour chacun, puis notez les résultats, **y compris les échecs**.
-> Voir [Documenter les tests et résultats](https://doc.makerspace-amiens.fr/workshops/methodologie-de-projet/tutorials/documenter-tests-resultats/).
-
 ## Synthèse
-
-{: .a_modifier }
-> Un tableau récapitulatif des critères testés. Exemple :
 
 | Critère | Attendu | Mesuré | Validé |
 |---|---|---|---|
-| Taux de tri correct | ≥ 80 % sur 20 essais | 85 % | ✅ |
-| Autonomie sur batterie | ≥ 4 h | 3 h 30 | ❌ |
+| Programmation de la carte | Programme téléversé et exécuté | LED qui clignote à 1 Hz | ✅ |
+| Lecture d'un bouton | Un appui = un seul événement | 1 ligne « Appui n°… » par appui | ✅ |
+| Lecture du joystick | Valeur de -1 à +1, 0 au repos | Centre ≈ 1850, sens correct | ✅ |
+| Son | Le buzzer sonne | Bip de 0,5 s (buzzer actif) | ✅ |
+| Affichage | L'écran affiche le dessin de test | OK après soudure des broches et correction des couleurs | ✅ |
+| Tous les modules ensemble | Joystick, bouton et écran en même temps | Point déplacé au joystick, bip au bouton, ≈ 60 images/s | ✅ |
+| Circuit imprimé | DRC KiCad sans erreur | 0 erreur, 0 non connecté | ✅ |
+| Carte soudée et fonctionnelle | Mêmes tests sur la carte | — | À faire |
 
-## Test : taux de tri correct
+## Test : lecture d'un bouton
 
-{: .a_modifier }
-> Exemple de protocole : dupliquez cette section pour chaque critère testé.
+**Critère visé :** un appui doit être compté **une seule fois**, même bouton maintenu.
 
-**Critère visé :** ≥ 80 % sur 20 essais (voir le cahier des charges).
+**Méthode :** bouton sur D5 en `INPUT_PULLUP`, affichage du niveau puis d'un compteur d'appuis au moniteur série, avec un anti-rebond de 30 ms.
 
-**Méthode :** déposer 20 déchets connus un par un, noter la catégorie détectée.
+**Résultat :** `HIGH` au repos, `LOW` à l'appui ; une seule ligne « Appui n°… » par appui. Critère atteint.
 
-**Conditions :** éclairage de la salle d'exposition, température ambiante.
+## Test : lecture du joystick
 
-| Essai | Déchet réel | Détection | Correct ? |
-|---|---|---|---|
-| 1 | Plastique | Plastique | ✅ |
-| 2 | Verre | Métal | ❌ |
-| … | … | … | … |
+**Critère visé :** une valeur de -1 à +1 sur chaque axe, 0 au repos.
+
+**Méthode :** lecture brute de l'ADC (0 à 4095) au moniteur série, stick au repos puis en butée.
+
+**Résultat :** au repos, l'axe X vaut **≈ 1850** et non 2048. On mesure donc le centre au démarrage (moyenne de 16 lectures), avec une zone morte de 300, puis on normalise :
+
+$$
+x = \frac{\text{valeur} - \text{centre}}{\text{course}} \quad \text{avec course} = \text{centre (côté bas) ou } 4095 - \text{centre (côté haut)}
+$$
+
+Chaque butée donne bien -1 ou +1, et le sens de l'axe est correct. Critère atteint.
+
+## Test : écran
+
+**Critère visé :** l'écran affiche le dessin de test (texte « PONG »).
+
+**Méthode :** écran ST7789 câblé en SPI (SCK D9, MOSI D10, DC D8, RESET D7, CS à GND), programme de test avec la bibliothèque Adafruit ST7789.
 
 **Résultat :**
+- 1er essai : l'écran ne marchait qu'à moitié, parce que les **broches de la XIAO n'étaient pas soudées** (contact intermittent).
+- Après soudure : affichage correct mais **couleurs inversées**, corrigé avec `invertDisplay()`.
 
-$$
-\tau = \frac{n_{\text{corrects}}}{n_{\text{essais}}} = \frac{17}{20} = 85\,\%
-$$
+Critère atteint.
 
-Critère atteint. Les 3 erreurs concernent des bouteilles en verre teinté.
+## Test : circuit imprimé
 
-## Test : autonomie sur batterie
+**Critère visé :** le contrôle des règles de conception (DRC) de KiCad ne trouve aucune erreur.
 
-{: .a_modifier }
-> Les formules s'écrivent en LaTeX entre `$$` : seules sur leur ligne (avec une
-> ligne vide avant et après) elles sont centrées, dans une phrase elles restent
-> dans le texte. Le `$` simple ne fonctionne **pas** sur le site.
-
-Avec une batterie de capacité $$C = 2000\ \text{mAh}$$ et un courant moyen
-mesuré de $$I_{\text{moy}} = 570\ \text{mA}$$, l'autonomie théorique vaut :
-
-$$
-t = \frac{C}{I_{\text{moy}}} = \frac{2000}{570} \approx 3{,}5\ \text{h}
-$$
-
-Mesurée : 3 h 30, critère non atteint (≥ 4 h). Piste : mise en veille du capteur
-entre deux déchets.
-
-{% include graphique.html csv="assets/data/decharge-batterie.csv" titre="Décharge de la batterie" y="Tension (V)" %}
-
-{: .a_modifier }
-> Le graphique est tracé à partir du fichier `docs/assets/data/decharge-batterie.csv` :
-> première colonne pour l'axe X, une colonne par courbe, les noms des colonnes
-> servent de légende. Exportez vos mesures en CSV (tableur, moniteur série…),
-> placez le fichier dans `docs/assets/data/` et changez le nom dans l'include.
-> Options : `type="bar"` pour un histogramme, `type="scatter"` pour des points seuls.
+**Résultat :** 0 erreur, 0 liaison non connectée. Il reste seulement des avertissements de sérigraphie, qui viennent de l'empreinte de la XIAO fournie par Seeed. Carte validée par l'enseignant le 15/12/2026.

@@ -6,55 +6,26 @@ title: Équipe et rôles
 
 # Équipe et rôles
 
-{: .a_supprimer }
-> Présentez l'équipe et la répartition des rôles, décidée **dès le début** du projet.
-> Un rôle ne veut pas dire « seul autorisé à toucher à ça » : le responsable
-> s'assure que sa partie avance, le backup peut prendre le relais en cas d'absence.
-> Voir [Constituer et organiser son équipe](https://doc.makerspace-amiens.fr/workshops/methodologie-de-projet/concepts/constituer-organiser-equipe/).
-
 ## Membres
-
-{: .a_modifier }
-> Une ligne par membre. Le compte GitHub permet de relier chacun à ses contributions.
 
 | Membre | Formation | Compte GitHub |
 |---|---|---|
-| Timothé Froumentin | I1 | [@TmoTBTW](https://github.com/TmoTBTW) |
-| Victor Fonte Nove Lamotte | I1 | [@pseudo](https://github.com/pseudo) |
+| Timothé Froumentin | I1, UniLaSalle Amiens | [@TmoTBTW](https://github.com/TmoTBTW) |
+| Victor Fonte Nove Lamotte | I1, UniLaSalle Amiens | — |
 
 ## Rôles
 
-{: .a_modifier }
-> Un responsable **et** un backup par rôle. Supprimez les rôles qui ne concernent
-> pas votre projet, ajoutez ceux qui manquent.
->
-> Les rôles peuvent aussi se répartir **par sous-ensemble** plutôt que par domaine
-> (par exemple « Pince », « Châssis », « Carte capteurs »), en reprenant le découpage
-> de la page **Conception**. Chaque responsable suit alors son sous-ensemble dans
-> toutes ses dimensions : mécanique, électronique et code.
+On travaille **en binôme sur toutes les parties** : chaque séance, les deux membres font les mêmes tutoriels et se répartissent les tâches sur place (l'un câble, l'autre code ou documente).
 
-| Rôle | Responsable | Backup | Ce qu'il couvre |
-|---|---|---|---|
-| Mécanique / CAO | … | … | Conception, impression, assemblage |
-| Électronique | … | … | Schéma, câblage, PCB |
-| Logiciel / firmware | … | … | Code embarqué, tests logiciels |
-| Coordination documentation | … | … | Cohérence du site, structure, relecture finale |
-| Coordination / planning | … | … | Suivi des délais, animation des réunions |
+| Rôle | Qui | Ce qu'il couvre |
+|---|---|---|
+| Électronique | Timothé et Victor | Montage sur plaque d'essai, schéma et PCB KiCad, soudure |
+| Firmware | Timothé et Victor | Programmes des TD, jeu Pong |
+| Documentation | Timothé et Victor | Journal de bord après chaque séance, pages du site |
+| Boîtier | Timothé et Victor | À venir |
 
 ## Fonctionnement
 
-{: .a_modifier }
-> Quand vous réunissez-vous ? Comment communiquez-vous (messagerie, issues GitHub) ?
-> Comment tranchez-vous un désaccord technique (vote, décision du responsable de la
-> partie concernée, arbitrage par l'encadrant) ?
-
-### Suivi des tâches (optionnel)
-
-{: .a_modifier }
-> Pour les équipes qui le souhaitent : suivez les tâches avec les **issues** et un
-> tableau **GitHub Projects**, en assignant chaque tâche
-> à un membre. Reliez le tableau à votre repo pour qu'il apparaisse dans l'onglet
-> Projects. Si vous ne l'utilisez pas, supprimez cette section.
-> Voir [Gérer son projet avec GitHub : Issues et Projects](https://doc.makerspace-amiens.fr/workshops/methodologie-de-projet/tutorials/gerer-projet-github/).
-
-[📋 Tableau de suivi du projet]({{ site.gh_edit_repository }}/projects){: .btn }
+- **Séances** : pendant les créneaux de l'atelier au MakerSpace.
+- **Suivi** : une page du [journal de bord]({{ '/journal/' | relative_url }}) par séance, avec ce qu'on a fait, comment ça marche, comment on l'a fait et ce qu'il reste à faire.
+- **Décisions techniques** : prises à deux ; en cas de doute, on demande à l'enseignant (par exemple pour la validation du schéma et du PCB).

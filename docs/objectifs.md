@@ -6,32 +6,24 @@ title: Objectifs du projet
 
 # Objectifs du projet
 
-{: .a_supprimer }
-> Cette page pose le besoin **avant** toute solution technique : on y dit *quoi*
-> faire, pas *comment*. Répondez aux questions de chaque section, puis supprimez-les.
-> Voir [Définir son besoin et son cahier des charges](https://doc.makerspace-amiens.fr/workshops/methodologie-de-projet/concepts/definir-son-besoin/).
-
 ## Contexte
 
-{: .a_modifier }
-> D'où vient le projet ? Qui l'a demandé ? Dans quel cadre (cours, concours, commande) ?
+Le projet est réalisé dans le cadre de l'**atelier microcontrôleur du MakerSpace d'UniLaSalle Amiens** (I1, année 2026-2027), en binôme. Le sujet commun de l'atelier : concevoir et fabriquer une **console de jeu portable** autour d'un microcontrôleur, de la prise en main de la carte jusqu'au circuit imprimé soudé.
 
 ## Problème et public cible
 
-{: .a_modifier }
-> Quel problème cherchez-vous à résoudre ? Pour qui ? Dans quelles conditions d'utilisation ?
+Faire une console **simple, tenue à deux mains**, sur laquelle on peut jouer à **Pong** sans ordinateur : on la branche en USB-C et on joue. Elle s'adresse à n'importe qui (pas besoin de savoir programmer pour jouer) et sert aussi de **support d'apprentissage** de l'électronique et de la programmation embarquée.
 
 ## Cahier des charges
 
-{: .a_modifier }
-> Listez les fonctions attendues avec des critères **mesurables** :
-> **FP** pour une fonction principale (ce que le projet doit faire),
-> **FC** pour une fonction contrainte (ce à quoi il doit s'adapter).
-> Flexibilité : de F0 (impératif) à F3 (négociable). Exemple :
+**FP** : fonction principale (ce que la console doit faire). **FC** : fonction contrainte (ce à quoi elle doit s'adapter). Flexibilité de F0 (impératif) à F3 (négociable).
 
 | Fonction | Critère | Niveau attendu | Flexibilité |
 |---|---|---|---|
-| FP1 : trier les déchets | Taux de tri correct | ≥ 80 % sur 20 essais | F1 |
-| FP2 : informer le visiteur | Lisibilité du panneau | Lisible à 2 m | F2 |
-| FC1 : s'alimenter | Autonomie sur batterie | ≥ 4 h | F0 |
-| FC2 : s'intégrer au tapis | Largeur | ≤ 1 m | F0 |
+| FP1 : jouer à Pong | Le jeu tourne sur la console seule | Partie jouable de bout en bout | F0 |
+| FP2 : commander la raquette | Commandes disponibles | 1 joystick analogique 2 axes + 2 boutons | F0 |
+| FP3 : afficher le jeu | Écran couleur | TFT 2,8", animation fluide (≈ 60 images/s) | F1 |
+| FC1 : s'alimenter | Source d'énergie | USB-C de la XIAO (5 V), pas de batterie | F1 |
+| FC2 : se tenir en main | Placement | Joystick sous un pouce, boutons sous l'autre, écran visible entre les deux | F1 |
+| FC3 : être fabricable au MakerSpace | Circuit imprimé | 90 × 50 mm, simple face, composants du stock | F0 |
+| FC4 : pouvoir évoluer | Extension | Connecteur I2C libre pour ajouter un module | F2 |
