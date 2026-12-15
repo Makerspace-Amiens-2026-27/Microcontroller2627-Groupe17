@@ -8,7 +8,7 @@ title: Objectifs du projet
 
 ## Contexte
 
-Le projet est réalisé dans le cadre de l'**atelier microcontrôleur du MakerSpace d'UniLaSalle Amiens** (I1, année 2026-2027), en binôme. Le sujet commun de l'atelier : concevoir et fabriquer une **console de jeu portable** autour d'un microcontrôleur, de la prise en main de la carte jusqu'au circuit imprimé soudé.
+Le projet est réalisé dans le cadre de l'**atelier microcontrôleur du MakerSpace d'UniLaSalle Amiens** (I2, année 2026-2027), en binôme. Le sujet commun de l'atelier : concevoir et fabriquer une **console de jeu portable** autour d'un microcontrôleur, de la prise en main de la carte jusqu'au circuit imprimé soudé.
 
 ## Problème et public cible
 

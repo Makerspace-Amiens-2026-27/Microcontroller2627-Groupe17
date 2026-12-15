@@ -10,8 +10,8 @@ title: Équipe et rôles
 
 | Membre | Formation | Compte GitHub |
 |---|---|---|
-| Timothé Froumentin | I1, UniLaSalle Amiens | [@TmoTBTW](https://github.com/TmoTBTW) |
-| Victor Fonte Nove Lamotte | I1, UniLaSalle Amiens | — |
+| Timothé Froumentin | I2, UniLaSalle Amiens | [@TmoTBTW](https://github.com/TmoTBTW) |
+| Victor Fonte Nove Lamotte | I2, UniLaSalle Amiens | — |
 
 ## Rôles
 

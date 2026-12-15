@@ -47,4 +47,4 @@ Avant de fabriquer la carte, la console a été montée sur plaque d'essai pour 
 
 ## L'équipe
 
-**Timothé Froumentin** et **Victor Fonte Nove Lamotte**, groupe 17, I1 UniLaSalle Amiens.
+**Timothé Froumentin** et **Victor Fonte Nove Lamotte**, groupe 17, I2 UniLaSalle Amiens.
