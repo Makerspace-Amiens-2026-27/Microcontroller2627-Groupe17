@@ -8,13 +8,8 @@ has_children: true
 
 # Mécanique
 
-{: .a_supprimer }
-> Vue d'ensemble de la partie mécanique. Le détail de chaque sous-ensemble va dans
-> une sous-page (voir l'exemple **Boîtier**).
-> Voir [Documenter un système mécanique](https://doc.makerspace-amiens.fr/workshops/methodologie-de-projet/tutorials/documenter-systeme-mecanique/).
+La partie mécanique se limite au **boîtier** de la console, qui reste à concevoir une fois la carte soudée et testée (voir [Boîtier]({{ '/conception/mecanique/boitier.html' | relative_url }})).
 
-{: .a_modifier }
-> Décrivez l'assemblage général : principales pièces, procédés de fabrication
-> (impression 3D, découpe laser…), matériaux.
+La carte a déjà **4 trous de fixation M3** dans les coins pour la visser au boîtier.
 
 [📁 Fichiers de CAO]({{ site.gh_edit_repository }}/tree/main/project/mcad){: .btn }

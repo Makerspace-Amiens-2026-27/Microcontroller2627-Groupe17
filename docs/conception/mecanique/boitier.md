@@ -8,23 +8,19 @@ nav_order: 1
 
 # Boîtier
 
-{: .a_modifier }
-> Page d'exemple pour **un** sous-ensemble mécanique : dupliquez-la pour chaque
-> sous-ensemble et renommez-la.
-
 ## Rôle
 
-À quoi sert ce sous-ensemble ? Quelles contraintes du cahier des charges concerne-t-il ?
+Protéger la carte et rendre la console agréable à tenir à deux mains (contrainte FC2 du [cahier des charges]({{ '/objectifs.html' | relative_url }})).
 
 ## Conception
 
-{% include model3d.html src="assets/models/Otto.glb" alt="Modèle 3D du boîtier" %}
-
-Choix de forme, de matériau, d'assemblage (vis, clips, collage…). Montrez les
-itérations : ce qui n'a pas marché sur la version 1 et ce que vous avez changé.
+À faire. Points à respecter :
+- fixation de la carte par ses **4 trous M3** (entretoises) ;
+- ouvertures pour le **joystick**, les **deux boutons** et l'**écran** ;
+- accès au **port USB-C** de la XIAO pour l'alimentation et la programmation.
 
 ## Fabrication
 
-Procédé, réglages, temps de fabrication. Les fichiers sont dans le repo :
+À faire. Les fichiers seront dans le repo :
 [impression 3D]({{ site.gh_edit_repository }}/tree/main/project/mcad/3d-print),
 [découpe laser]({{ site.gh_edit_repository }}/tree/main/project/mcad/laser-cutting).
