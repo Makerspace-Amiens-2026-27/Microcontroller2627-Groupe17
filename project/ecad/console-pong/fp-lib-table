@@ -1,0 +1,5 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "Makerspace-Amiens")(type "KiCad")(uri "${KIPRJMOD}/kicad-library/footprint/makerspace.pretty")(options "")(descr "Empreintes Makerspace Amiens"))
+  (lib (name "Seeed-XIAO")(type "KiCad")(uri "${KIPRJMOD}/kicad-library/footprint/Seeed-XIAO.pretty")(options "")(descr "Empreintes Seeed Studio XIAO ESP32-S3 (OPL_Kicad_Library)"))
+)
