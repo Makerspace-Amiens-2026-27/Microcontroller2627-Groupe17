@@ -7,25 +7,36 @@ nav_order: 3
 
 # Firmware
 
-{: .a_supprimer }
-> Le **firmware** est le code qui tourne sur la carte électronique (Arduino, ESP32,
-> Raspberry Pi Pico…) : il lit les capteurs, pilote les actionneurs, gère les
-> communications. Supprimez cette page si votre projet n'en a pas.
-> Si le code est conséquent, faites une sous-page par fonction (par exemple
-> « Asservissement moteur », « Communication Bluetooth »).
-> Voir [Documenter son code et son firmware](https://doc.makerspace-amiens.fr/workshops/methodologie-de-projet/tutorials/documenter-code-firmware/).
-
 ## Architecture du code
 
-{: .a_modifier }
-> Fonctionnement général : boucle principale, machine à états, interruptions.
-> Un schéma (diagramme d'états, organigramme) aide beaucoup.
+Le programme suit le principe vu en TD : une **boucle de jeu non bloquante**.
+
+```mermaid
+graph TD
+    S[setup : broches, écran, calibration du joystick] --> L{loop : 16 ms écoulées ?}
+    L -- non --> L
+    L -- oui --> E[Lire le joystick et les boutons]
+    E --> M[Mettre à jour le jeu]
+    M --> D[Redessiner seulement ce qui a bougé]
+    D --> L
+```
+
+- **Environ 60 images par seconde** : `loop()` ne met à jour le jeu que toutes les 16 ms, mesurées avec `millis()`, sans `delay()`.
+- **Boutons** : anti-rebond de 30 ms, un appui n'est compté qu'une fois.
+- **Joystick** : centre mesuré au démarrage, zone morte, valeur normalisée de -1 à +1.
+- **Affichage** : on efface l'ancienne position et on dessine la nouvelle, au lieu de redessiner tout l'écran (trop lent).
+
+Le jeu Pong complet reste à écrire pour la carte soudée.
 
 ## Environnement
 
-{: .a_modifier }
-> Carte cible, framework (Arduino, ESP-IDF…), bibliothèques principales et leur rôle.
-> Le projet se développe avec VSCode et PlatformIO : la procédure pour compiler
-> et téléverser est dans le README du dossier firmware.
+| | |
+|---|---|
+| Carte | Seeed Studio XIAO ESP32-S3 |
+| Outils | VS Code + PlatformIO, framework Arduino |
+| Bibliothèques | Adafruit ST7735 and ST7789 Library + Adafruit GFX (écran) |
+| Brochage | `include/pins.h` (voir la page [Carte principale]({{ '/conception/electronique/carte-principale.html' | relative_url }})) |
+
+Pour compiler et téléverser : ouvrir le dossier du projet dans VS Code, puis bouton **Upload** (→) de PlatformIO. Si le téléversement échoue : maintenir **BOOT**, rebrancher le câble, relâcher **BOOT** et relancer.
 
 [📁 Code du firmware]({{ site.gh_edit_repository }}/tree/main/project/firmware){: .btn }
