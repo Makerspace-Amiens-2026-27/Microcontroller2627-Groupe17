@@ -16,6 +16,7 @@ On soude **des composants les plus bas aux plus hauts**, pour que la carte reste
 3. **Boutons SW1 et SW2**.
 4. **Barrettes** J1 (écran) et J3 (I2C), et les barrettes de la **XIAO**.
 5. **Joystick SW5** en dernier, c'est le composant le plus haut.
+6. **Nettoyer la carte** dans un bain pour retirer les résidus de flux, puis la laisser sécher complètement avant de la brancher.
 
 ## Vérifications
 
