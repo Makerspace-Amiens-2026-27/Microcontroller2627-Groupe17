@@ -5,57 +5,46 @@ title: Accueil
 permalink: /
 ---
 
-{: .a_supprimer }
-> Ce site est le **template de documentation** de votre projet. Tout ce qui est
-> marqué « À modifier » est un exemple à remplacer par votre contenu, tout ce qui
-> est marqué « À supprimer » est une consigne à retirer avant le rendu final.
->
-> Le découpage des pages est un **point de départ** : ajoutez, renommez, divisez
-> les pages selon les besoins de votre projet.
->
-> Les guides pour prendre en main ce template sont sur le
-> [site de documentation du MakerSpace](https://doc.makerspace-amiens.fr/workshops/methodologie-de-projet/).
+# Console Pong
 
-# Nom du projet
+Une **petite console de jeu portable** qui fait tourner **Pong**, conçue et fabriquée pendant l'atelier microcontrôleur du MakerSpace d'UniLaSalle Amiens (2026-2027).
 
-{: .a_modifier }
-> Remplacez le titre ci-dessus et le texte ci-dessous par une présentation de votre projet.
-
-Décrivez ici en quelques lignes l'objectif de votre projet. Quel est son but ?
-À qui est-il destiné ? Quel problème cherche-t-il à résoudre ?
+On tient la console à deux mains : le **joystick** déplace la raquette, deux **boutons** servent aux actions du jeu, et la partie s'affiche sur un **écran couleur TFT de 2,8"**. Le tout est piloté par un microcontrôleur **Seeed Studio XIAO ESP32-S3**, alimenté par son port USB-C.
 
 [Notre repo GitHub]({{ site.gh_edit_repository }}){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 }
-[Notre projet sur Onshape](https://cad.onshape.com/){: .btn .fs-5 .mb-4 .mb-md-0 }
+[La carte électronique]({{ '/conception/electronique/carte-principale.html' | relative_url }}){: .btn .fs-5 .mb-4 .mb-md-0 .mr-2 }
+[Le journal de bord]({{ '/journal/' | relative_url }}){: .btn .fs-5 .mb-4 .mb-md-0 }
 
-{: .a_modifier }
-> Remplacez le lien du bouton « Onshape » par le lien de partage de votre document.
-> Le bouton « repo GitHub » utilise l'adresse renseignée dans `docs/_config.yml`.
+## La carte
 
-## Le projet en 3D
+![Vue 3D de la carte de la console Pong]({{ '/assets/images/2026-12-15-pcb-3d.png' | relative_url }})
 
-{% include model3d.html src="assets/models/Otto.glb" alt="Modèle 3D du robot Otto" %}
+| | |
+|---|---|
+| **Microcontrôleur** | Seeed Studio XIAO ESP32-S3 |
+| **Commandes** | Joystick analogique 2 axes + 2 boutons poussoirs |
+| **Affichage** | Écran TFT 2,8" SPI (ST7789) |
+| **Extension** | Connecteur I2C pour ajouter un module |
+| **Carte** | 90 × 50 mm, simple face, conçue sous KiCad |
 
-{: .a_modifier }
-> Exportez votre assemblage au format **GLB** (glTF binaire) depuis Onshape
-> (clic droit sur l'onglet de l'assemblage > Exporter), placez-le dans `docs/assets/models/`,
-> remplacez `Otto.glb` ci-dessus par le nom de votre fichier, puis supprimez `Otto.glb`.
-> Gardez le fichier sous **25 Mo**.
+## Le prototype
 
-## Poster
+Avant de fabriquer la carte, la console a été montée sur plaque d'essai pour tester chaque élément (boutons, joystick, buzzer, écran) puis le jeu.
 
-![Poster du projet](assets/images/poster.jpg)
+![Prototype de la console sur plaque d'essai]({{ '/assets/images/2026-11-24-prototype-pong.jpg' | relative_url }}){: width="400" }
 
-{: .a_modifier }
-> Remplacez `docs/assets/images/poster.jpg` par votre poster (image de moins de **2 Mo**).
+## Où en est le projet
 
-## Vidéo
+| Étape | État |
+|---|---|
+| Prise en main du microcontrôleur (TD 1 à 3) | Fait |
+| Prototype sur plaque d'essai | Fait |
+| Schéma électronique (KiCad) | Validé |
+| Circuit imprimé (PCB) | Validé le 15/12/2026 |
+| Soudure de la carte | En cours |
+| Programme du jeu sur la carte | À faire |
+| Boîtier | À faire |
 
-<video src="assets/images/intro_amiens.mp4" controls title="Présentation du projet" style="width: 100%;"></video>
+## L'équipe
 
-{: .a_modifier }
-> Remplacez `docs/assets/images/intro_amiens.mp4` par votre vidéo :
-> - 1 min 30 au format vertical ;
-> - présentation du projet, fonctionnement, vues du prototype, conclusion ;
-> - moins de **25 Mo** (exportez en 720p, par exemple avec HandBrake).
->
-> Voir [Créer le poster et la vidéo de présentation](https://doc.makerspace-amiens.fr/workshops/methodologie-de-projet/tutorials/poster-video-presentation/).
+**Timothé Froumentin** et **Victor Fonte Nove Lamotte**, groupe 17, I1 UniLaSalle Amiens.
